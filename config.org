@@ -939,6 +939,18 @@ detailed info.
     (org-fontify-quote-and-verse-blocks t))
 #+end_src
 
+** Agenda and TODOs
+
+#+begin_src emacs-lisp :tangle init.el
+  (use-package org
+    :custom
+    (org-todo-keywords '((sequence "TODO(t)" "HOLD(h)" "SOMEDAY(s)" "|" "DONE(d)" "CANCELLED(c)")))
+    (org-refile-targets nil)
+    (org-agenda-files '("~/org/"))
+    :bind
+    (("C-c a" . org-agenda)))
+#+end_src
+
 ** Beautifying Org
 
 #+begin_src emacs-lisp :tangle init.el
